@@ -1,0 +1,20 @@
+- Trouver les livres dont le prix est egale le prix de livre titré en "Le Monde du Sourire"
+1. Opérateurs logiques
+- Trouvez tous les livres écrits par Naguib Mahfouz et publiés après 1980.
+- Trouvez tous les livres dont le prix est supérieur à 20 et la note supérieure à 4.5.
+- Trouvez tous les livres de l'auteur Amin Maalouf OU publiés après 1990.
+- Trouvez tous les livres de genre "Roman" et ayant une note supérieure à 4.7.
+- Trouvez tous les livres dont l'auteur est "Tayeb Salih" ou le genre est "Littérature féminine".
+2. Création d'index
+- Créez un index sur le champ "auteur" pour accélérer les recherches par auteur.
+- Créez un index composé sur les champs "auteur" et "annee_publication".
+- Créez un index sur le champ "note" pour optimiser les recherches par note.
+3. Fonctions courantes
+- Affichez les 5 premiers livres les moins chers de la collection.
+- Affichez les livres dans l'ordre décroissant de leur note.
+- Affichez les 3 livres les plus récents (en fonction de l'année de publication).
+- Trouvez le nombre total de livres publiés après 2000.
+4. Agrégation
+- Calculez la moyenne des prix des livres par auteur.
+- Affichez le nombre de livres par genre.
+- Calculez le prix moyen des livres de genre "Roman" et affichez les résultats triés par prix moyen croissant.

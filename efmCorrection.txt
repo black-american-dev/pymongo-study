@@ -1,0 +1,578 @@
+
+~ ❯ mongosh
+Current Mongosh Log ID:	694d11be026c9e658f9dc29c
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.9
+Using MongoDB:		8.2.1
+Using Mongosh:		2.5.9
+mongosh 2.5.10 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2025-12-24T23:16:27.334+01:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+   2025-12-24T23:16:27.334+01:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2025-12-24T23:16:27.334+01:00: We suggest setting the contents of sysfsFile to 0.
+   2025-12-24T23:16:27.334+01:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> show dbs
+BiblioDB      200.00 KiB
+Entreprise    192.00 KiB
+G_Personnel    40.00 KiB
+admin          40.00 KiB
+bibliotheque   68.00 KiB
+coffeeshop     40.00 KiB
+config         36.00 KiB
+dev201        100.00 KiB
+info           24.00 KiB
+local          92.00 KiB
+neuraldb       40.00 KiB
+test03         40.00 KiB
+test> use G_Cours
+switched to db G_Cours
+G_Cours> show collections
+
+G_Cours> db.create
+db.createUser                 db.createCollection           db.createEncryptedCollection  db.createView                 db.createRole
+
+G_Cours> db.createCollection('class')
+{ ok: 1 }
+G_Cours> db.class.insertMany({ "Cours": [ { "_id": 1, "titre": "Développement Web", "durée_mois": 3, "stagiaires": [ {"id": "s1", "nom": "Sara", "statut": "inscrit"}, {"id": "s2", "nom": "Omar", "statut": "terminé"}, {"id": "s3", "nom": "Lina", "statut": "en attente"} ] }, { "_id": 2, "titre": "Data Science", "durée_mois": 6, "stagiaires": [ {"id": "s4", "nom": "Ali", "statut": "inscrit"}, {"id": "s5", "nom": "Fatima", "statut": "terminé"} ] } ] })
+MongoInvalidArgumentError: Argument "docs" must be an array of documents
+G_Cours> db.class.insertMany({ "Cours": [ { "_id": 1, "titre": "Développement Web", "durée_mois": 3, "stagiaires": [ {"id": "s1", "nom": "Sara", "statut": "inscrit"}, {"id": "s2", "nom": "Omar", "statut": "terminé"}, {"id": "s3", "nom": "Lina", "statut": "en attente"} ] }, { "_id": 2, "titre": "Data Science", "durée_mois": 6, "stagiaires": [ {"id": "s4", "nom": "Ali", "statut": "inscrit"}, {"id": "s5", "nom": "Fatima", "statut": "terminé"} ] } ] })
+G_Cours> db.class.insertOne({ "Cours": [ { "_id": 1, "titre": "Développement Web", "durée_mois": 3, "stagiaires": [ {"id": "s1", "nom": "Sara", "statut": "inscrit"}, {"id": "s2", "nom": "Omar", "statut": "terminé"}, {"id": "s3", "nom": "Lina", "statut": "en attente"} ] }, { "_id": 2, "titre": "Data Science", "durée_mois": 6, "stagiaires": [ {"id": "s4", "nom": "Ali", "statut": "inscrit"}, {"id": "s5", "nom": "Fatima", "statut": "terminé"} ] } ] })
+{
+  acknowledged: true,
+  insertedId: ObjectId('694d1331026c9e658f9dc29d')
+}
+G_Cours> show collections
+class
+G_Cours> db.class.find({'Cours.titre' : 'Développement Web'})
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.find({'Cours.titre' : 'Data Science'})
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.find({'titre' : 'Data Science'})
+
+G_Cours> db.class.find({'Cours.titre' : 'Data Science'})
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.find({'Cours._id' : 1})
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.find()
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.find({'Cours.titre' : 'Développement Web'}, {'Cours.$ ':1, '_id': 0} )
+MongoServerError[Location16410]: Consider using $getField or $setField for a field path with '.' or '$'. :: caused by :: FieldPath field names may not start with '$', given '$ '.
+G_Cours> db.class.find({'Cours.titre' : 'Développement Web'}, {'Cours.$':1})
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 3,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.updateOne({{'Cours.titre' : 'Développement Web'}, {'Cours.$':1}}, {$set : 'durée_mois' : 4})
+Uncaught:
+SyntaxError: Unexpected token (1:20)
+
+> 1 | db.class.updateOne({{'Cours.titre' : 'Développement Web'}, {'Cours.$':1}}, {$set : 'durée_mois' : 4})
+    |                     ^
+  2 |
+
+G_Cours> db.class.updateOne({'Cours.titre' : 'Développement Web'}, {'Cours.$':1}, {$set : 'durée_mois' : 4})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:94)
+
+> 1 | db.class.updateOne({'Cours.titre' : 'Développement Web'}, {'Cours.$':1}, {$set : 'durée_mois' : 4})
+    |                                                                                               ^
+  2 |
+
+G_Cours> db.class.updateOne({'Cours.titre' : 'Développement Web'}, {$set : 'Cours.$.durée_mois' : 4})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:87)
+
+> 1 | db.class.updateOne({'Cours.titre' : 'Développement Web'}, {$set : 'Cours.$.durée_mois' : 4})
+    |                                                                                        ^
+  2 |
+
+G_Cours> db.class.updateOne({'Cours.titre':'Développement Web'}, {$set :{'Cours.$.durée_mois': 4}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+G_Cours> db.class.find()
+[
+  {
+    _id: ObjectId('694d1331026c9e658f9dc29d'),
+    Cours: [
+      {
+        _id: 1,
+        titre: 'Développement Web',
+        'durée_mois': 4,
+        stagiaires: [
+          { id: 's1', nom: 'Sara', statut: 'inscrit' },
+          { id: 's2', nom: 'Omar', statut: 'terminé' },
+          { id: 's3', nom: 'Lina', statut: 'en attente' }
+        ]
+      },
+      {
+        _id: 2,
+        titre: 'Data Science',
+        'durée_mois': 6,
+        stagiaires: [
+          { id: 's4', nom: 'Ali', statut: 'inscrit' },
+          { id: 's5', nom: 'Fatima', statut: 'terminé' }
+        ]
+      }
+    ]
+  }
+]
+G_Cours> db.class.drop()
+true
+G_Cours> show collections
+
+G_Cours> db.createCollection('Cours')
+{ ok: 1 }
+G_Cours> db.Cours.insertMany([{ "_id": 1, "titre": "Développement Web", "durée_mois": 3, "stagiaires": [ {"id": "s1", "nom": "Sara", "statut": "inscrit"}, {"id": "s2", "nom": "Omar", "statut": "terminé"}, {"id": "s3", "nom": "Lina", "statut": "en attente"} ] }, { "_id": 2, "titre": "Data Science", "durée_mois": 6, "stagiaires": [ {"id": "s4", "nom": "Ali", "statut": "inscrit"}, {"id": "s5", "nom": "Fatima", "statut": "terminé"} ] } ])
+{ acknowledged: true, insertedIds: { '0': 1, '1': 2 } }
+G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+[
+  {
+    _id: 1,
+    titre: 'Développement Web',
+    'durée_mois': 3,
+    stagiaires: [
+      { id: 's1', nom: 'Sara', statut: 'inscrit' },
+      { id: 's2', nom: 'Omar', statut: 'terminé' },
+      { id: 's3', nom: 'Lina', statut: 'en attente' }
+    ]
+  }
+]
+G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+[
+  {
+    _id: 1,
+    titre: 'Développement Web',
+    'durée_mois': 3,
+    stagiaires: [
+      { id: 's1', nom: 'Sara', statut: 'inscrit' },
+      { id: 's2', nom: 'Omar', statut: 'terminé' },
+      { id: 's3', nom: 'Lina', statut: 'en attente' }
+    ]
+  }
+]
+G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+[
+  {
+    _id: 1,
+    titre: 'Développement Web',
+    'durée_mois': 3,
+    stagiaires: [
+      { id: 's1', nom: 'Sara', statut: 'inscrit' },
+      { id: 's2', nom: 'Omar', statut: 'terminé' },
+      { id: 's3', nom: 'Lina', statut: 'en attente' }
+    ]
+  }
+]
+G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+[
+  {
+    _id: 1,
+    titre: 'Développement Web',
+    'durée_mois': 3,
+    stagiaires: [
+      { id: 's1', nom: 'Sara', statut: 'inscrit' },
+      { id: 's2', nom: 'Omar', statut: 'terminé' },
+      { id: 's3', nom: 'Lina', statut: 'en attente' }
+    ]
+  }
+]
+G_Cours> db.Cours.find({'titre' : 'Data Science'})
+[
+  {
+    _id: 2,
+    titre: 'Data Science',
+    'durée_mois': 6,
+    stagiaires: [
+      { id: 's4', nom: 'Ali', statut: 'inscrit' },
+      { id: 's5', nom: 'Fatima', statut: 'terminé' }
+    ]
+  }
+]
+G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+G_Cours> db.Cours.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+[
+  {
+    _id: 1,
+    titre: 'Développement Web',
+    'durée_mois': 4,
+    stagiaires: [
+      { id: 's1', nom: 'Sara', statut: 'inscrit' },
+      { id: 's2', nom: 'Omar', statut: 'terminé' },
+      { id: 's3', nom: 'Lina', statut: 'en attente' }
+    ]
+  }
+]
+G_Cours> db.Cours.aggregate(
+... [
+...   {
+...
+G_Cours> db.Cours.aggregate([{$match: {'stagiaires.statut' : 'inscrit' }}, {$group: {_id: '$titre'}}])
+[ { _id: 'Développement Web' }, { _id: 'Data Science' } ]
+G_Cours> db.Cours.aggregate([{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre' }, {'nombre_stagiare' :{$size: '$stagiaires'}])
+Uncaught:
+SyntaxError: Unexpected token (1:97)
+
+> 1 | db.Cours.aggregate([{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre' }, {'nombre_stagiare' :{$size: '$stagiaires'}])
+    |                                                                                                  ^
+  2 |
+
+G_Cours> db.Cours.aggregate([{$unwind:'G_Cours> show collections { $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', $sum: 1 }])
+...
+... G_Cours> db.createCollection('Cours')
+... { ok: 1 }
+... G_Cours> db.Cours.insertMany([{ "_id": 1, "titre": "Développement Web", "durée_mois": 3, "stagiaires": [ {"id": "s1", "nom": "Sara", "statut": "inscrit"}, {"id": "s2", "nom": "Omar", "statut": "terminé"}, {"id": "s3", "nom": "Lina", "statut": "en attente"} ] }, { "_id": 2, "titre": "Data Science", "durée_mois": 6, "stagiaires": [ {"id": "s4", "nom": "Ali", "statut": "inscrit"}, {"id": "s5", "nom": "Fatima", "statut": "terminé"} ] } ])
+... { acknowledged: true, insertedIds: { '0': 1, '1': 2 } }
+... G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+... [
+...   {
+...     _id: 1,
+...     titre: 'Développement Web',
+...     'durée_mois': 3,
+...     stagiaires: [
+...       { id: 's1', nom: 'Sara', statut: 'inscrit' },
+...       { id: 's2', nom: 'Omar', statut: 'terminé' },
+...       { id: 's3', nom: 'Lina', statut: 'en attente' }
+...     ]
+...   }
+... ]
+... G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+... {
+...   acknowledged: true,
+...   insertedId: null,
+...   matchedCount: 0,
+...   modifiedCount: 0,
+...   upsertedCount: 0
+... }
+... G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+... [
+...   {
+...     _id: 1,
+...     titre: 'Développement Web',
+...     'durée_mois': 3,
+...     stagiaires: [
+...       { id: 's1', nom: 'Sara', statut: 'inscrit' },
+...       { id: 's2', nom: 'Omar', statut: 'terminé' },
+...       { id: 's3', nom: 'Lina', statut: 'en attente' }
+...     ]
+...   }
+... ]
+... G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+... [
+...   {
+...     _id: 1,
+...     titre: 'Développement Web',
+...     'durée_mois': 3,
+...     stagiaires: [
+...       { id: 's1', nom: 'Sara', statut: 'inscrit' },
+...       { id: 's2', nom: 'Omar', statut: 'terminé' },
+...       { id: 's3', nom: 'Lina', statut: 'en attente' }
+...     ]
+...   }
+... ]
+... G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+... {
+...   acknowledged: true,
+...   insertedId: null,
+...   matchedCount: 0,
+...   modifiedCount: 0,
+...   upsertedCount: 0
+... }
+... G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+... [
+...   {
+...     _id: 1,
+...     titre: 'Développement Web',
+...     'durée_mois': 3,
+...     stagiaires: [
+...       { id: 's1', nom: 'Sara', statut: 'inscrit' },
+...       { id: 's2', nom: 'Omar', statut: 'terminé' },
+...       { id: 's3', nom: 'Lina', statut: 'en attente' }
+...     ]
+...   }
+... ]
+... G_Cours> db.Cours.find({'titre' : 'Data Science'})
+... [
+...   {
+...     _id: 2,
+...     titre: 'Data Science',
+...     'durée_mois': 6,
+...     stagiaires: [
+...       { id: 's4', nom: 'Ali', statut: 'inscrit' },
+...       { id: 's5', nom: 'Fatima', statut: 'terminé' }
+...     ]
+...   }
+... ]
+... G_Cours> db.class.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+... {
+...   acknowledged: true,
+...   insertedId: null,
+...   matchedCount: 0,
+...   modifiedCount: 0,
+...   upsertedCount: 0
+... }
+... G_Cours> db.Cours.updateOne({'titre' : 'Développement Web'}, {$set: {'durée_mois' : 4}})
+... {
+...   acknowledged: true,
+...   insertedId: null,
+...   matchedCount: 1,
+...   modifiedCount: 1,
+...   upsertedCount: 0
+... }
+... G_Cours> db.Cours.find({'titre' : 'Développement Web'})
+... [
+...   {
+...     _id: 1,
+...     titre: 'Développement Web',
+...     'durée_mois': 4,
+...     stagiaires: [
+...       { id: 's1', nom: 'Sara', statut: 'inscrit' },
+...       { id: 's2', nom: 'Omar', statut: 'terminé' },
+...       { id: 's3', nom: 'Lina', statut: 'en attente' }
+...     ]
+...   }
+... ]
+... G_Cours> db.Cours.aggregate(
+... ... [
+... ...   {
+... ...
+... G_Cours> db.Cours.aggregate([{$match: {'stagiaires.statut' : 'inscrit' }}, {$group: {_id: '$titre'}}])
+... [ { _id: 'Développement Web' }, { _id: 'Data Science' } ]
+... G_Cours> db.Cours.aggregate([{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre' }, {'nombre_stagiare' :{$size: '$stagiaires'}])
+... Uncaught:
+... SyntaxError: Unexpected token (1:97)
+...
+... > 1 | db.Cours.aggregate([{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre' }, {'nombre_stagiare' :{$size: '$stagiaires'}])
+...     |                                                                                                  ^
+...   2 |
+[1]+  Stopped                    mongosh
+
+~ ✗ mongosh
+Current Mongosh Log ID:	694d1d5042e6a1f4549dc29c
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.9
+Using MongoDB:		8.2.1
+Using Mongosh:		2.5.9
+mongosh 2.5.10 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2025-12-24T23:16:27.334+01:00: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+   2025-12-24T23:16:27.334+01:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2025-12-24T23:16:27.334+01:00: We suggest setting the contents of sysfsFile to 0.
+   2025-12-24T23:16:27.334+01:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> use G_Cours
+switched to db G_Cours
+G_Cours> show collections
+Cours
+G_Cours> db.Cours.aggregate([{$unwind: 'stagiaires'},{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', 'number_stagiare': {$sum: 1} }])
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:149)
+
+> 1 | db.Cours.aggregate([{$unwind: 'stagiaires'},{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', 'number_stagiare': {$sum: 1} }])
+    |                                                                                                                                                      ^
+  2 |
+
+G_Cours> db.Cours.aggregate([{$unwind: 'stagiaires'},{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', 'number_stagiare': {$sum: 1} }}])
+MongoServerError[Location28818]: path option to $unwind stage should be prefixed with a '$': stagiaires
+G_Cours> db.Cours.aggregate([{$unwind: 'stagiaires'},{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', 'number_stagiare': {$sum: 1} }}])
+MongoServerError[Location28818]: path option to $unwind stage should be prefixed with a '$': stagiaires
+G_Cours> db.Cours.aggregate([{$unwind: '$stagiaires'},{ $match: { 'stagiaires.statut': 'inscrit' } }, { $group: { _id: '$titre', 'number_stagiare': {$sum: 1} }}])
+[
+  { _id: 'Data Science', number_stagiare: 1 },
+  { _id: 'Développement Web', number_stagiare: 1 }
+]
+G_Cours> db.Cours.find({'durée_mois' : {$gte: 5}})
+[
+  {
+    _id: 2,
+    titre: 'Data Science',
+    'durée_mois': 6,
+    stagiaires: [
+      { id: 's4', nom: 'Ali', statut: 'inscrit' },
+      { id: 's5', nom: 'Fatima', statut: 'terminé' }
+    ]
+  }
+]
+G_Cours>
